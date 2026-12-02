@@ -41,21 +41,3 @@ scripts/
    ```bash
    ./scripts/test.sh http://localhost:8788
    ```
-
----
-
-## SEO y Google Search Console (GSC)
-
-- **Propiedad recomendada:** Crear en Google Search Console una propiedad de tipo **Dominio** (`massustentable.cl`). Esto cubre automáticamente tanto la landing como el subdominio `app.massustentable.cl`.
-- **Verificación:** Se verifica mediante un registro DNS de tipo `TXT` en Cloudflare. Como la cuenta de Cloudflare ya gestiona el dominio, se añade en segundos.
-- **Titularidad:** Se recomienda que la cuenta propietaria en Google Search Console sea una cuenta institucional del proyecto (ej. de Social Renovable) y que te agreguen como usuario con permisos completos.
-- **Sitemap:** Una vez verificada la propiedad en GSC, enviar `https://massustentable.cl/sitemap.xml`.
-
----
-
-## Pendientes de Contenido
-
-- Enlace del video de "Cómo funciona" (botón *"Ver video"* en el slider).
-- Destino de *"Conversemos"* (`mailto:contacto@massustentable.cl`).
-- Enlaces definitivos de *Política de privacidad* y *Términos y condiciones*.
-- Imagen de 1200×630 px para la metaetiqueta `og:image` (tarjeta al compartir en WhatsApp / LinkedIn).
