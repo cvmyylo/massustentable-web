@@ -51,8 +51,46 @@
   });
   if(prevBtn) prevBtn.addEventListener('click', function(){ goTo(idx - 1); resetAutoplay(); });
   if(nextBtn) nextBtn.addEventListener('click', function(){ goTo(idx + 1); resetAutoplay(); });
+  /* El modal del video pausa el carrusel mientras está abierto */
+  document.addEventListener('videomodal:open', function(){ clearInterval(timer); });
+  document.addEventListener('videomodal:close', resetAutoplay);
   window.addEventListener('resize', syncHeight);
   window.addEventListener('load', syncHeight);
   syncHeight();
   autoplay();
+})();
+
+/* Modal del video "Cómo funciona": abre desde el botón play y el link "Ver video" */
+(function(){
+  var modal = document.getElementById('videoModal');
+  var player = document.getElementById('videoPlayer');
+  if(!modal || !player) return;
+  var lastFocus = null;
+
+  function open(e){
+    if(e) e.preventDefault();
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.dispatchEvent(new Event('videomodal:open'));
+    modal.querySelector('.video-modal-close').focus();
+    var p = player.play();
+    if(p && p.catch) p.catch(function(){}); /* si el navegador bloquea el autoplay, queda con controles */
+  }
+  function close(){
+    if(modal.hidden) return;
+    player.pause();
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    document.dispatchEvent(new Event('videomodal:close'));
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-video-open]'), function(el){
+    el.addEventListener('click', open);
+  });
+  Array.prototype.forEach.call(modal.querySelectorAll('[data-video-close]'), function(el){
+    el.addEventListener('click', close);
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
 })();

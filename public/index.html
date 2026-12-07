@@ -56,13 +56,12 @@
               <span class="eyebrow">Cómo funciona</span>
               <h3>Aprende a usar la plataforma en minutos</h3>
               <p>En el video te contamos cómo usar la plataforma y obtener una hoja de ruta concreta.</p>
-              <!-- PENDIENTE: URL del video "Cómo funciona" -->
-              <a href="#" class="text-link">Ver video <svg width="13" height="11" viewBox="0 0 13 11" fill="none"><path d="M1 5.5h11M7.5 1l4.5 4.5-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="video/como-funciona.mp4" class="text-link" data-video-open>Ver video <svg width="13" height="11" viewBox="0 0 13 11" fill="none"><path d="M1 5.5h11M7.5 1l4.5 4.5-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
             <div class="card-media">
-              <div class="media-ph">
-                <img class="media-logo" src="img/logo-mas-sustentable.png" alt="+Sustentable">
-                <button class="play-btn" aria-label="Ver video"><svg width="16" height="18" viewBox="0 0 16 18" fill="#12233F"><path d="M15 8.1a1 1 0 0 1 0 1.8L1.9 17.4A1 1 0 0 1 .5 16.5V1.5A1 1 0 0 1 1.9.6L15 8.1z"/></svg></button>
+              <div class="media-ph media-ph-poster">
+                <img class="media-poster" src="img/video-thumb.jpg" alt="" loading="lazy" decoding="async">
+                <button class="play-btn" aria-label="Ver video" data-video-open><svg width="16" height="18" viewBox="0 0 16 18" fill="#12233F"><path d="M15 8.1a1 1 0 0 1 0 1.8L1.9 17.4A1 1 0 0 1 .5 16.5V1.5A1 1 0 0 1 1.9.6L15 8.1z"/></svg></button>
                 <span class="caption-chip">&iquest;Sabes cu&aacute;nta agua gasta tu operaci&oacute;n?</span>
               </div>
             </div>
@@ -330,6 +329,17 @@
 
 </footer>
 
-<script src="js/main.js?v=4" defer></script>
+<!-- Modal del video "Cómo funciona" (se abre desde la slide 2 del carrusel) -->
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video: Cómo funciona +Sustentable" hidden>
+  <div class="video-modal-backdrop" data-video-close></div>
+  <div class="video-modal-box">
+    <button class="video-modal-close" data-video-close aria-label="Cerrar video"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <video id="videoPlayer" controls playsinline preload="none" poster="img/video-poster.jpg">
+      <source src="video/como-funciona.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<script src="js/main.js?v=5" defer></script>
 </body>
 </html>
